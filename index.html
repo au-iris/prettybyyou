@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PrettyByYou — DIY Nail Academy</title>
+  <meta name="description" content="PrettyByYou — Learn to apply salon-level nails at home. Fast lessons, budget kits, big results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FBFBFC;
+      --muted:#6B7280;
+      --glass: rgba(255,255,255,0.6);
+      --card:#FFFFFF;
+      --emerald:#00796B;   /* jewel - emerald */
+      --sapphire:#0B63A8;  /* jewel - sapphire */
+      --amethyst:#6B21A8;  /* jewel - amethyst */
+      --topaz:#D97706;     /* jewel - topaz as accent */
+      --accent: linear-gradient(90deg,var(--sapphire),var(--amethyst));
+      --radius:14px;
+      --shadow: 0 8px 30px rgba(16,24,40,0.06);
+      --glass-shadow: 0 6px 18px rgba(16,24,40,0.04);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+
+    /* Reset-ish */
+    * {box-sizing: border-box}
+    html,body {height: 100%}
+    body{
+      margin:0;
+      background: var(--bg);
+      color: #0F172A;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding: 36px 24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo {
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      background: var(--accent);
+      display:grid;
+      place-items:center;
+      color:white;
+      box-shadow: var(--shadow);
+      flex:0 0 48px;
+      font-weight:800;
+      font-size:20px;
+    }
+    .brand h1{ margin:0; font-size:18px; font-weight:800; letter-spacing:-0.01em }
+    .brand p{ margin:0; font-size:12px; color:var(--muted)}
+
+    nav { display:flex; gap:12px; align-items:center; }
+    .btn {
+      border:0;
+      font-weight:600;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn-ghost {
+      background:transparent;
+      color:var(--muted);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg,var(--sapphire),var(--amethyst));
+      color:white;
+      box-shadow: 0 6px 18px rgba(107,33,168,0.14);
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:top;
+      margin-bottom:34px;
+    }
+
+    .panel {
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow: var(--glass-shadow);
+      border: 1px solid rgba(16,24,40,0.04);
+    }
+
+    .tag {
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(11,99,168,0.08);
+      color:var(--sapphire);
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    h2 { margin:8px 0 12px; font-size:28px; line-height:1.05; }
+    p.lead { color:var(--muted); margin:0 0 18px; }
+
+    .hero-cta {
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+
+    .statrow{
+      display:flex;
+      gap:14px;
+      margin-top:18px;
+    }
+    .stat{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      padding:10px 12px;
+      border-radius:12px;
+      box-shadow: var(--glass-shadow);
+      font-weight:700;
+    }
+
+    /* Right column quick card */
+    .quick-card {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .kit {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff,#fbfbff);
+      border:1px solid rgba(11,99,168,0.06);
+    }
+    .kit .color {
+      width:52px;
+      height:52px;
+      border-radius:12px;
+      flex:0 0 52px;
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:700;
+    }
+
+    .features {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:16px;
+      margin:28px 0;
+    }
+    .feature-card {
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(16,24,40,0.03);
+    }
+    .feature-card h3 { margin:0 0 8px; font-size:16px; }
+    .feature-card p { margin:0; color:var(--muted); font-size:14px; }
+
+    /* Pricing */
+    .pricing {
+      display:flex;
+      gap:16px;
+      margin:20px 0;
+    }
+    .plan {
+      flex:1;
+      border-radius:12px;
+      padding:18px;
+      background:linear-gradient(180deg,#fff,#fcfbff);
+      border:1px solid rgba(107,33,168,0.06);
+      box-shadow: var(--glass-shadow);
+    }
+    .plan h4{ margin:0 0 8px; font-size:15px; }
+    .price { font-weight:800; font-size:20px; margin:6px 0; }
+    .plan ul { margin:8px 0 12px; padding-left:18px; color:var(--muted) }
+    .plan .select { width:100%; display:inline-block }
+
+    /* testimonials */
+    .testimonials {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:12px;
+      margin:18px 0;
+    }
+    .testimonial {
+      padding:14px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff,#fbfbff);
+      border:1px solid rgba(16,24,40,0.03);
+    }
+    .testimonial p { margin:0; color:var(--muted); font-size:14px; }
+
+    /* FAQ */
+    .faq { margin-top:18px }
+    .faq-item { margin-bottom:8px; border-radius:12px; overflow:hidden; border:1px solid rgba(16,24,40,0.03) }
+    .faq-btn {
+      width:100%;
+      background:transparent;
+      padding:14px 16px;
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .faq-content {
+      padding:12px 16px 18px;
+      color:var(--muted);
+      display:none;
+      background:linear-gradient(180deg,#fff,#fbfbff);
+    }
+
+    footer { margin-top:34px; display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:13px; }
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero{ grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2,1fr); }
+      .testimonials { grid-template-columns: 1fr; }
+      .pricing { flex-direction:column; }
+    }
+
+    @media (max-width:520px){
+      .features { grid-template-columns: 1fr; }
+      body { padding:20px 14px; }
+      h2 { font-size:22px }
+    }
+
+    /* tiny utilities */
+    .muted { color:var(--muted) }
+    .caps { text-transform:uppercase; font-size:12px; letter-spacing:0.08em; font-weight:700; color:var(--muted) }
+    .small { font-size:13px; color:var(--muted) }
+    input,select,textarea { font-family:inherit; }
+    .input {
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(16,24,40,0.06);
+      background:transparent;
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">PB</div>
+        <div>
+          <h1>PrettyByYou</h1>
+          <p>DIY Nail Academy</p>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <a class="btn btn-ghost" href="#courses">Courses</a>
+        <a class="btn btn-ghost" href="#kits">Kits</a>
+        <a class="btn btn-ghost" href="#faq">FAQ</a>
+        <button class="btn btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="panel">
+        <span class="tag">Punchy • Smart • Frugal • Chic</span>
+        <h2 id="hero-heading">Salon-level nails you can actually do at home — fast.</h2>
+        <p class="lead">No drama. No appointment. Learn press-on, gel, and gentle acrylic basics in clear, 15–45 minute lessons. Save time. Save money. Look curated.</p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">
+            Start the Beginner Course — $39
+          </button>
+          <a class="btn btn-ghost" href="#courses">See curriculum</a>
+        </div>
+
+        <div class="statrow" aria-hidden="true">
+          <div class="stat">15–45m Lessons</div>
+          <div class="stat">Kits from $29</div>
+          <div class="stat">Done-for-you Press-ons</div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <p class="caps">Why we’re different</p>
+          <ul style="margin:8px 0 0 18px; color:var(--muted)">
+            <li>Damage-first approach — health > looks</li>
+            <li>Budget tools & refill-friendly methods</li>
+            <li>Fast lessons for busy planners</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="panel quick-card" aria-label="Quick starter">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <p class="small">Starter Kit</p>
+            <h3 style="margin:4px 0 0">Frugal Chic Kit</h3>
+            <p class="muted" style="font-size:13px;margin-top:6px">Everything you need to start: files, glue, 12 press-ons, stick, buffer.</p>
+          </div>
+        </div>
+
+        <div class="kit" role="list">
+          <div class="color" style="background:linear-gradient(135deg,var(--emerald),var(--sapphire))">PB</div>
+          <div>
+            <strong>$29</strong>
+            <div class="small muted">Free shipping over $50</div>
+          </div>
+        </div>
+
+        <div style="margin-top:6px;display:flex;gap:8px">
+          <button class="btn btn-primary select" onclick="alert('Added Frugal Chic Kit to cart — demo')">Add Kit</button>
+          <a class="btn btn-ghost" href="#kits">Explore kits</a>
+        </div>
+
+        <div style="border-top:1px dashed rgba(16,24,40,0.04); padding-top:12px; margin-top:10px">
+          <p class="small">Need coaching? <strong>$45/hr</strong> virtual lessons for hands-on fixes.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="courses" class="features" aria-label="What you'll learn">
+      <div class="feature-card" role="article">
+        <h3>Prep Like a Pro</h3>
+        <p>Sanitize, shape, and protect — the non-negotiable prep steps that make press-ons last.</p>
+      </div>
+      <div class="feature-card" role="article">
+        <h3>Press-On Mastery</h3>
+        <p>Fit, trim, glue tactics, survival hacks for long wear without salon glue mistakes.</p>
+      </div>
+      <div class="feature-card" role="article">
+        <h3>Quick Gel Glow</h3>
+        <p>Light-cure gel polish routines you can do at home with minimal equipment.</p>
+      </div>
+      <div class="feature-card" role="article">
+        <h3>Refill & Rescue</h3>
+        <p>Patch, file, and refill techniques so your nails stay neat longer — save money, reduce waste.</p>
+      </div>
+      <div class="feature-card" role="article">
+        <h3>Minimal Tools, Major Impact</h3>
+        <p>Learn which tools matter (and which are pointless Instagram flexes).</p>
+      </div>
+      <div class="feature-card" role="article">
+        <h3>Design Shortcuts</h3>
+        <p>Three-minute accent nails, sticker art, and finishing touches that look luxe.</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section aria-label="Pricing and plans">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h3 style="margin:0">Plans that work with your schedule</h3>
+        <p class="small muted" style="margin:0">Start small. Upgrade when you're confident.</p>
+      </div>
+
+      <div class="pricing" role="list">
+        <article class="plan" aria-label="Beginner">
+          <h4>Beginner</h4>
+          <div class="price">$39</div>
+          <p class="small muted">8 short lessons + Starter Kit checklist</p>
+          <ul>
+            <li>Press-on basics</li>
+            <li>Nail health tips</li>
+            <li>30-day access</li>
+          </ul>
+          <button class="btn btn-primary select" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Buy Beginner</button>
+        </article>
+
+        <article class="plan" aria-label="Membership">
+          <h4>Membership</h4>
+          <div class="price">$14 / mo</div>
+          <p class="small muted">Weekly tips + community + live Q&A</p>
+          <ul>
+            <li>Monthly mini-lessons</li>
+            <li>Priority Q&A</li>
+            <li>Exclusive kit discounts</li>
+          </ul>
+          <button class="btn btn-primary select" onclick="alert('Membership signup — demo')">Join Monthly</button>
+        </article>
+
+        <article class="plan" aria-label="Pro">
+          <h4>Pro</h4>
+          <div class="price">$149</div>
+          <p class="small muted">All lessons + advanced module + templates</p>
+          <ul>
+            <li>Full curriculum</li>
+            <li>Business tips for sellers</li>
+            <li>Lifetime access</li>
+          </ul>
+          <button class="btn btn-primary select" onclick="alert('Pro checkout — demo')">Get Pro</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-label="Testimonials">
+      <h3 style="margin-top:22px">Loved by planners, hustlers & minimalists</h3>
+      <div class="testimonials" role="list">
+        <div class="testimonial" role="article">
+          <strong>— Maya, creator</strong>
+          <p>"Saved me $200/month and 2 salon hours. The refill tips are gold."</p>
+        </div>
+        <div class="testimonial" role="article">
+          <strong>— Jonah, busy dad</strong>
+          <p>"15-minute lessons. Real results. I do my wife's press-ons now — skilled partner unlocked."</p>
+        </div>
+        <div class="testimonial" role="article">
+          <strong>— Asha, student</strong>
+          <p>"Cheap kit, chic nails. The 'minimal tools' lesson was the move."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNUP -->
+    <section id="signup" class="panel" aria-labelledby="signup-heading" style="margin-top:18px">
+      <h3 id="signup-heading">Start your first lesson — quick sign up</h3>
+      <p class="small muted">No fluff. No subscriptions required for single courses.</p>
+
+      <form onsubmit="event.preventDefault(); alert('Thanks! Demo signup confirmed — check console for next steps.');" style="margin-top:12px;display:grid;gap:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="input" type="text" required placeholder="Full name" aria-label="Full name" style="flex:1">
+          <input class="input" type="email" required placeholder="Email address" aria-label="Email address" style="flex:1;min-width:220px">
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select class="input" aria-label="Select course" style="max-width:260px">
+            <option>Beginner — Press-on basics ($39)</option>
+            <option>Intermediate — Gel & refills ($79)</option>
+            <option>Pro — Full curriculum ($149)</option>
+            <option>Membership — $14 / mo</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Start Learning</button>
+        </div>
+
+        <label class="small muted" style="margin-top:6px">
+          <input type="checkbox" checked aria-checked="true"> Yes, send me lesson tips & kit discounts.
+        </label>
+      </form>
+
+      <div class="faq" id="faq" aria-labelledby="faq-heading">
+        <h4 id="faq-heading" style="margin-top:18px">FAQ</h4>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>How long do lessons take?</span>
+            <span aria-hidden="true" class="chev">+</span>
+          </button>
+          <div class="faq-content">Most lessons are 15–45 minutes. We break skills into micro-lessons so you can learn between meetings.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>Do your methods damage nails?</span>
+            <span aria-hidden="true" class="chev">+</span>
+          </button>
+          <div class="faq-content">No. The curriculum emphasizes nail health, safe product choices, and refill-first techniques to reduce harm.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>Do you ship internationally?</span>
+            <span aria-hidden="true" class="chev">+</span>
+          </button>
+          <div class="faq-content">Yes — but shipping rates and delivery times vary by region. Kits are optimized for US/EU shipping by default.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>PrettyByYou</strong> — DIY Nail Academy · <span class="small muted">Made for busy people who like to look put together</span>
+      </div>
+      <div class="small muted">© <span id="year"></span> PrettyByYou · Privacy · Terms</div>
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // FAQ accordion behavior
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const content = btn.nextElementSibling;
+        if(!expanded){
+          content.style.display = 'block';
+          btn.querySelector('.chev').textContent = '−';
+        } else {
+          content.style.display = 'none';
+          btn.querySelector('.chev').textContent = '+';
+        }
+      });
+    });
+
+    // tiny accessibility helper: keyboard nav to CTA
+    document.addEventListener('keyup', (e) => {
+      if(e.key === 'k' && (e.ctrlKey || e.metaKey)) {
+        document.querySelector('.btn-primary').focus();
+      }
+    });
+  </script>
+</body>
+</html>
